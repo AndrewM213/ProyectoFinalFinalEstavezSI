@@ -52,7 +52,6 @@ public class VentanaProductos2 extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         txtcodPro = new javax.swing.JTextField();
-        btnguardar = new javax.swing.JButton();
         txtnomPro = new javax.swing.JTextField();
         btnModificar = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
@@ -66,6 +65,10 @@ public class VentanaProductos2 extends javax.swing.JFrame {
         btnLimpiar = new javax.swing.JButton();
         btnEliminar = new javax.swing.JButton();
         txtFV = new javax.swing.JTextField();
+        btnguardar = new javax.swing.JButton();
+        btnVolver = new javax.swing.JButton();
+        btnguardar1 = new javax.swing.JButton();
+        btnguardar2 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setAlwaysOnTop(true);
@@ -121,17 +124,6 @@ public class VentanaProductos2 extends javax.swing.JFrame {
 
         txtcodPro.setFont(new java.awt.Font("Arial", 3, 14)); // NOI18N
         getContentPane().add(txtcodPro, new org.netbeans.lib.awtextra.AbsoluteConstraints(184, 42, 111, -1));
-
-        btnguardar.setBackground(new java.awt.Color(204, 204, 204));
-        btnguardar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        btnguardar.setText("Guardar");
-        btnguardar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnguardar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnguardarActionPerformed(evt);
-            }
-        });
-        getContentPane().add(btnguardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 380, 99, -1));
 
         txtnomPro.setFont(new java.awt.Font("Arial", 3, 14)); // NOI18N
         getContentPane().add(txtnomPro, new org.netbeans.lib.awtextra.AbsoluteConstraints(184, 70, 111, -1));
@@ -212,7 +204,51 @@ public class VentanaProductos2 extends javax.swing.JFrame {
         txtFV.setFont(new java.awt.Font("Arial", 3, 14)); // NOI18N
         jPanel1.add(txtFV, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 340, 281, -1));
 
+        btnguardar.setBackground(new java.awt.Color(204, 204, 204));
+        btnguardar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        btnguardar.setText("Guardar");
+        btnguardar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnguardar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnguardarActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnguardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 380, 99, -1));
+
+        btnVolver.setBackground(new java.awt.Color(204, 204, 204));
+        btnVolver.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        btnVolver.setText("Volver");
+        btnVolver.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, -1, -1));
+
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 820, 750));
+
+        btnguardar1.setBackground(new java.awt.Color(204, 204, 204));
+        btnguardar1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        btnguardar1.setText("Guardar");
+        btnguardar1.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnguardar1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnguardar1ActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnguardar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 380, 99, 20));
+
+        btnguardar2.setBackground(new java.awt.Color(204, 204, 204));
+        btnguardar2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        btnguardar2.setText("Guardar");
+        btnguardar2.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnguardar2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnguardar2ActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnguardar2, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 380, 99, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -298,6 +334,18 @@ public class VentanaProductos2 extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Selecciona una fila");
         }
     }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnguardar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnguardar1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnguardar1ActionPerformed
+
+    private void btnguardar2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnguardar2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnguardar2ActionPerformed
+
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
 public void limpiarCampos() { //Evita repetir el mismo código en cada botón.
     txtcodPro.setText(""); //Se llama después de guardar, modificar o eliminar para dejar el formulario limpio.
     txtnomPro.setText(""); //Mejora la legibilidad y mantenimiento del código.
@@ -338,7 +386,10 @@ public void limpiarCampos() { //Evita repetir el mismo código en cada botón.
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnModificar;
+    private javax.swing.JButton btnVolver;
     private javax.swing.JButton btnguardar;
+    private javax.swing.JButton btnguardar1;
+    private javax.swing.JButton btnguardar2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;

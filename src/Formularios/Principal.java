@@ -5,6 +5,7 @@
 package Formularios;
 
 import Interfaces.IExcel;
+import Metodos.GestorInventarioproveedor;
 import Modelo.dto.Categorias;
 import Modelo.dto.HistoriaVenta;
 import Modelo.dto.Producto;
@@ -16,6 +17,7 @@ import javax.swing.JOptionPane;
 
 public class Principal extends javax.swing.JFrame {
     private IExcel excel;
+    private GestorInventarioproveedor gestor;
     private Usuario usuarioA;
     private ArrayList<Producto> listaproductos;
     private ArrayList<Usuario> listausuarios;
@@ -39,6 +41,8 @@ public class Principal extends javax.swing.JFrame {
         this.listacategorias = categorias;
         this.listaproveedores = proveedores;
         this.listahistorial = historial;
+        this.gestor = new Metodos.GestorInventarioproveedor(this.listaproductos, this.listaproveedores);
+
         String nombre = usuarioA.getNombreUsuario();
         String mensaje = "Bienvenido " + nombre + ", ¿qué deseas realizar hoy?";
         lblBienvenida.setText(mensaje);
@@ -57,6 +61,11 @@ public class Principal extends javax.swing.JFrame {
             btnInventario.setVisible(false);
             btnReportes.setVisible(false);
             btnGestionU.setVisible(false);
+            btnConfig.setVisible(false);
+            imgConfig.setVisible(false);
+            imgInventario.setVisible(false);
+            imgReporte.setVisible(false);
+            imgUsuarios.setVisible(false);                
        }
     }
 
@@ -69,14 +78,14 @@ public class Principal extends javax.swing.JFrame {
         lblBienvenida = new javax.swing.JLabel();
         btnGuardar = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
+        imgConfig = new javax.swing.JLabel();
+        imgUsuarios = new javax.swing.JLabel();
+        imgInventario = new javax.swing.JLabel();
         btnReportes = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         btnGestionP = new javax.swing.JButton();
         btnGestionU = new javax.swing.JButton();
-        jLabel3 = new javax.swing.JLabel();
+        imgReporte = new javax.swing.JLabel();
         btnInventario = new javax.swing.JButton();
         btnPuntoVenta = new javax.swing.JButton();
         btnConfig = new javax.swing.JButton();
@@ -106,12 +115,12 @@ public class Principal extends javax.swing.JFrame {
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/puntodeventa.png"))); // NOI18N
         jLabel6.setText("jLabel6");
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/config.png"))); // NOI18N
+        imgConfig.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/config.png"))); // NOI18N
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Usuarios.png"))); // NOI18N
-        jLabel2.setText("jLabel2");
+        imgUsuarios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Usuarios.png"))); // NOI18N
+        imgUsuarios.setText("jLabel2");
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Inventario.png"))); // NOI18N
+        imgInventario.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Inventario.png"))); // NOI18N
 
         btnReportes.setBackground(new java.awt.Color(255, 204, 204));
         btnReportes.setFont(new java.awt.Font("Yu Gothic UI Semibold", 3, 14)); // NOI18N
@@ -142,11 +151,16 @@ public class Principal extends javax.swing.JFrame {
             }
         });
 
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/reportes.png"))); // NOI18N
+        imgReporte.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/reportes.png"))); // NOI18N
 
         btnInventario.setBackground(new java.awt.Color(255, 204, 204));
         btnInventario.setFont(new java.awt.Font("Yu Gothic UI Semibold", 3, 14)); // NOI18N
         btnInventario.setText("Inventario");
+        btnInventario.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnInventarioActionPerformed(evt);
+            }
+        });
 
         btnPuntoVenta.setBackground(new java.awt.Color(255, 204, 204));
         btnPuntoVenta.setFont(new java.awt.Font("Yu Gothic UI Semibold", 3, 14)); // NOI18N
@@ -184,17 +198,17 @@ public class Principal extends javax.swing.JFrame {
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addGap(8, 8, 8)
-                                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(imgUsuarios, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jLabel1))
+                                        .addComponent(imgConfig))
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                            .addComponent(jLabel4)
+                                            .addComponent(imgInventario)
                                             .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE))
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.TRAILING)
-                                            .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.TRAILING))))
+                                            .addComponent(imgReporte, javax.swing.GroupLayout.Alignment.TRAILING))))
                                 .addGap(60, 60, 60))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(57, 57, 57)
@@ -234,21 +248,21 @@ public class Principal extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(6, 6, 6)
-                                .addComponent(jLabel4)
+                                .addComponent(imgInventario)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(btnInventario))
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel3)
+                                .addComponent(imgReporte)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnReportes))))
                     .addComponent(btnGestionP))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(70, 70, 70)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(imgUsuarios, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(43, 43, 43)
-                        .addComponent(jLabel1)))
+                        .addComponent(imgConfig)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnConfig)
@@ -327,6 +341,12 @@ public class Principal extends javax.swing.JFrame {
         vConfiguracion.setVisible(true);
         vConfiguracion.setLocationRelativeTo(this);
     }//GEN-LAST:event_btnConfigActionPerformed
+
+    private void btnInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventarioActionPerformed
+        VentanaEntradas vEntradas = new VentanaEntradas(this.gestor);
+        vEntradas.setVisible(true);
+        vEntradas.setLocationRelativeTo(this);
+    }//GEN-LAST:event_btnInventarioActionPerformed
 private void configurarGuardadoAutomatico() {
     this.setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
     this.addWindowListener(new java.awt.event.WindowAdapter() {
@@ -381,10 +401,10 @@ private void cerraAplicacion() {
     private javax.swing.JButton btnInventario;
     private javax.swing.JButton btnPuntoVenta;
     private javax.swing.JButton btnReportes;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel imgConfig;
+    private javax.swing.JLabel imgInventario;
+    private javax.swing.JLabel imgReporte;
+    private javax.swing.JLabel imgUsuarios;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;

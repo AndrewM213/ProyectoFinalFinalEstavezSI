@@ -21,7 +21,7 @@ public class GestionarUsuarios extends javax.swing.JFrame {
     public GestionarUsuarios(ArrayList<Usuario> listaUsuario) {        
         initComponents();
         this.listaGeneral = listaUsuario;
-        DefaultTableModel tabla = (DefaultTableModel) tablaU.getModel();
+        DefaultTableModel tabla = (DefaultTableModel) tablaU3.getModel();
         this.gestion = new GestionUsuario(this.listaGeneral, tabla);
         gestion.actualizarTabla();
     }
@@ -326,19 +326,19 @@ public class GestionarUsuarios extends javax.swing.JFrame {
         UIManager.put("OptionPane.noButtonText", "Cancelar");
         UIManager.put("OptionPane.okButtonText", "Aceptar");
         UIManager.put("OptionPane.cancelButtonText", "Cancelar");
-        int filaSeleccionada = tablaU.getSelectedRow();
+        int filaSeleccionada = tablaU3.getSelectedRow();
         if(filaSeleccionada >= 0){
-            String id = txtID.getText();
-            String nombre = txtUsuario.getText();
-            String contraseña = txtContraseña.getText();
-            String rol = txtRol.getText();
+            String id = txtID3.getText();
+            String nombre = txtUsuario3.getText();
+            String contraseña = txtContraseña3.getText();
+            String rol = txtRol3.getText();
 
             gestion.modificarUsuario(filaSeleccionada, id, nombre, contraseña, rol);
             JOptionPane.showMessageDialog(this, "Usuario Modificado", "Informacion",JOptionPane.INFORMATION_MESSAGE);
-            txtContraseña.setText("");
-            txtID.setText("");
-            txtUsuario.setText("");
-            txtRol.setText("");
+            txtContraseña3.setText("");
+            txtID3.setText("");
+            txtUsuario3.setText("");
+            txtRol3.setText("");
         }else {
             JOptionPane.showMessageDialog(this,"Seleccione un usuario", "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -349,10 +349,10 @@ public class GestionarUsuarios extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_volverActionPerformed
 
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
-        txtID.setText("");
-        txtUsuario.setText("");
-        txtContraseña.setText("");
-        txtRol.setText("");
+        txtID3.setText("");
+        txtUsuario3.setText("");
+        txtContraseña3.setText("");
+        txtRol3.setText("");
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
@@ -360,7 +360,7 @@ public class GestionarUsuarios extends javax.swing.JFrame {
         UIManager.put("OptionPane.noButtonText", "Cancelar");
         UIManager.put("OptionPane.okButtonText", "Aceptar");
         UIManager.put("OptionPane.cancelButtonText", "Cancelar");
-        int filaSeleccionada = tablaU.getSelectedRow();
+        int filaSeleccionada = tablaU3.getSelectedRow();
         if(filaSeleccionada >= 0){
             int resp = JOptionPane.showConfirmDialog(this, "¿Estas seguro de elimiar al usuario seleccionado?",
                 "Advertencia", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
@@ -379,18 +379,18 @@ public class GestionarUsuarios extends javax.swing.JFrame {
         UIManager.put("OptionPane.noButtonText", "Cancelar");
         UIManager.put("OptionPane.okButtonText", "Aceptar");
         UIManager.put("OptionPane.cancelButtonText", "Cancelar");
-        String id = txtID.getText();
-        String nombre = txtUsuario.getText();
-        String contraseña = txtContraseña.getText();
-        String rol = txtRol.getText();
+        String id = txtID3.getText();
+        String nombre = txtUsuario3.getText();
+        String contraseña = txtContraseña3.getText();
+        String rol = txtRol3.getText();
 
         boolean bien = gestion.guardarUsuario(id, nombre, contraseña, rol);
         if(bien){
             JOptionPane.showMessageDialog(this, "Usuario Guardado", "Informacion", JOptionPane.INFORMATION_MESSAGE);
-            txtContraseña.setText("");
-            txtID.setText("");
-            txtUsuario.setText("");
-            txtRol.setText("");
+            txtContraseña3.setText("");
+            txtID3.setText("");
+            txtUsuario3.setText("");
+            txtRol3.setText("");
         }else {
             JOptionPane.showMessageDialog(this, "ingrese bien los datos", "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -405,19 +405,19 @@ public class GestionarUsuarios extends javax.swing.JFrame {
         UIManager.put("OptionPane.noButtonText", "Cancelar");
         UIManager.put("OptionPane.okButtonText", "Aceptar");
         UIManager.put("OptionPane.cancelButtonText", "Cancelar");
-        int filaSeleccionada = tablaU.getSelectedRow();
+        int filaSeleccionada = tablaU3.getSelectedRow();
         if(filaSeleccionada >= 0){
-            String id = txtID.getText();
-            String nombre = txtUsuario.getText();
-            String contraseña = txtContraseña.getText();
-            String rol = txtRol.getText();
+            String id = txtID3.getText();
+            String nombre = txtUsuario3.getText();
+            String contraseña = txtContraseña3.getText();
+            String rol = txtRol3.getText();
 
             gestion.modificarUsuario(filaSeleccionada, id, nombre, contraseña, rol);
             JOptionPane.showMessageDialog(this, "Usuario Modificado", "Informacion",JOptionPane.INFORMATION_MESSAGE);
-            txtContraseña.setText("");
-            txtID.setText("");
-            txtUsuario.setText("");
-            txtRol.setText("");
+            txtContraseña3.setText("");
+            txtID3.setText("");
+            txtUsuario3.setText("");
+            txtRol3.setText("");
         }else {
             JOptionPane.showMessageDialog(this,"Seleccione un usuario", "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -432,7 +432,7 @@ public class GestionarUsuarios extends javax.swing.JFrame {
         UIManager.put("OptionPane.noButtonText", "Cancelar");
         UIManager.put("OptionPane.okButtonText", "Aceptar");
         UIManager.put("OptionPane.cancelButtonText", "Cancelar");
-        int filaSeleccionada = tablaU.getSelectedRow();
+        int filaSeleccionada = tablaU3.getSelectedRow();
         if(filaSeleccionada >= 0){
             int resp = JOptionPane.showConfirmDialog(this, "¿Estas seguro de elimiar al usuario seleccionado?",
                 "Advertencia", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
@@ -451,18 +451,18 @@ public class GestionarUsuarios extends javax.swing.JFrame {
         UIManager.put("OptionPane.noButtonText", "Cancelar");
         UIManager.put("OptionPane.okButtonText", "Aceptar");
         UIManager.put("OptionPane.cancelButtonText", "Cancelar");
-        String id = txtID.getText();
-        String nombre = txtUsuario.getText();
-        String contraseña = txtContraseña.getText();
-        String rol = txtRol.getText();
+        String id = txtID3.getText();
+        String nombre = txtUsuario3.getText();
+        String contraseña = txtContraseña3.getText();
+        String rol = txtRol3.getText();
 
         boolean bien = gestion.guardarUsuario(id, nombre, contraseña, rol);
         if(bien){
             JOptionPane.showMessageDialog(this, "Usuario Guardado", "Informacion", JOptionPane.INFORMATION_MESSAGE);
-            txtContraseña.setText("");
-            txtID.setText("");
-            txtUsuario.setText("");
-            txtRol.setText("");
+            txtContraseña3.setText("");
+            txtID3.setText("");
+            txtUsuario3.setText("");
+            txtRol3.setText("");
         }else {
             JOptionPane.showMessageDialog(this, "ingrese bien los datos", "Error", JOptionPane.ERROR_MESSAGE);
         }

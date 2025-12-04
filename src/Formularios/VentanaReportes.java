@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Formularios;
+import Formularios.Inventario;
+import Formularios.Ventas;
 import Modelo.dto.HistoriaVenta;
 import Modelo.dto.Producto;
 import java.util.ArrayList; 
@@ -42,34 +44,19 @@ public class VentanaReportes extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        btnVolver = new javax.swing.JButton();
         btnExportarInventario = new javax.swing.JButton();
         btnExportarAgotados = new javax.swing.JButton();
         btnExportarVentas = new javax.swing.JButton();
-        btnVolver = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(204, 204, 204));
 
-        btnExportarInventario.setText("Inventario actualizado");
-        btnExportarInventario.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnExportarInventarioActionPerformed(evt);
-            }
-        });
+        jPanel1.setBackground(new java.awt.Color(204, 204, 204));
 
-        btnExportarAgotados.setText("Productos con bajo stock");
-        btnExportarAgotados.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnExportarAgotadosActionPerformed(evt);
-            }
-        });
-
-        btnExportarVentas.setText("Ventas realizadas");
-        btnExportarVentas.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnExportarVentasActionPerformed(evt);
-            }
-        });
-
+        btnVolver.setBackground(new java.awt.Color(255, 204, 204));
+        btnVolver.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Volver.png"))); // NOI18N
         btnVolver.setText("Volver");
         btnVolver.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -77,31 +64,74 @@ public class VentanaReportes extends javax.swing.JFrame {
             }
         });
 
+        btnExportarInventario.setBackground(new java.awt.Color(255, 204, 204));
+        btnExportarInventario.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Inventario Actualizado.png"))); // NOI18N
+        btnExportarInventario.setText("Inventario actualizado");
+        btnExportarInventario.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExportarInventarioActionPerformed(evt);
+            }
+        });
+
+        btnExportarAgotados.setBackground(new java.awt.Color(255, 204, 204));
+        btnExportarAgotados.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Bajo Stock.jpg"))); // NOI18N
+        btnExportarAgotados.setText("Productos con bajo stock");
+        btnExportarAgotados.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExportarAgotadosActionPerformed(evt);
+            }
+        });
+
+        btnExportarVentas.setBackground(new java.awt.Color(255, 204, 204));
+        btnExportarVentas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Ventas_1.png"))); // NOI18N
+        btnExportarVentas.setText("Ventas realizadas");
+        btnExportarVentas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExportarVentasActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(36, 36, 36)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnExportarAgotados)
+                    .addComponent(btnVolver))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 76, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnExportarVentas)
+                        .addGap(54, 54, 54))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnExportarInventario)
+                        .addGap(43, 43, 43))))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(31, 31, 31)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnVolver)
+                    .addComponent(btnExportarVentas))
+                .addGap(94, 94, 94)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnExportarAgotados)
+                    .addComponent(btnExportarInventario))
+                .addContainerGap(28, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(51, 51, 51)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnVolver)
-                    .addComponent(btnExportarInventario)
-                    .addComponent(btnExportarVentas)
-                    .addComponent(btnExportarAgotados))
-                .addContainerGap(315, Short.MAX_VALUE))
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(44, 44, 44)
-                .addComponent(btnVolver)
-                .addGap(76, 76, 76)
-                .addComponent(btnExportarInventario)
-                .addGap(38, 38, 38)
-                .addComponent(btnExportarAgotados)
-                .addGap(41, 41, 41)
-                .addComponent(btnExportarVentas)
-                .addContainerGap(224, Short.MAX_VALUE))
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -159,5 +189,6 @@ public class VentanaReportes extends javax.swing.JFrame {
     private javax.swing.JButton btnExportarInventario;
     private javax.swing.JButton btnExportarVentas;
     private javax.swing.JButton btnVolver;
+    private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
 }

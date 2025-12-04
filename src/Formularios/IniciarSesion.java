@@ -12,8 +12,11 @@ import Modelo.dto.Proveedor;
 import Modelo.dto.Usuario;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
 import javax.swing.UIManager;
 public class IniciarSesion extends javax.swing.JFrame {
+    private javax.swing.JDialog loadingDialog;
+    private javax.swing.JProgressBar progressBar; 
     private IExcel excel;
     private ArrayList<Producto> listaproductos;
     private ArrayList<Usuario> listausuarios;
@@ -30,7 +33,27 @@ public class IniciarSesion extends javax.swing.JFrame {
         this.listaproveedores = proveedores;
         this.listahistorial = historial;        
     }
+    private void initLoadingDialog() {
+        loadingDialog = new javax.swing.JDialog(this, "Cargando...", true);
+        progressBar = new javax.swing.JProgressBar();
+        progressBar.setIndeterminate(true); 
+        progressBar.setStringPainted(true);
+        progressBar.setString("Inicializando sesion...");
 
+        javax.swing.JLabel loadingLabel = new javax.swing.JLabel("Por favor espere...");
+        loadingLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+
+        javax.swing.JPanel panel = new javax.swing.JPanel(new java.awt.BorderLayout(10, 10));
+        panel.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        panel.add(loadingLabel, java.awt.BorderLayout.NORTH);
+        panel.add(progressBar, java.awt.BorderLayout.CENTER);
+
+        loadingDialog.setContentPane(panel);
+        loadingDialog.pack();
+        loadingDialog.setLocationRelativeTo(this);
+        loadingDialog.setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE); // Evitar cierre accidental
+    }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -45,6 +68,7 @@ public class IniciarSesion extends javax.swing.JFrame {
         btnIngresar = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
+        btnVerContra = new javax.swing.JToggleButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("iniciar sesion");
@@ -95,6 +119,17 @@ public class IniciarSesion extends javax.swing.JFrame {
         jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/tiendaLazo.png"))); // NOI18N
         jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 160, -1, 349));
 
+        btnVerContra.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/ojito.png"))); // NOI18N
+        btnVerContra.setBorderPainted(false);
+        btnVerContra.setContentAreaFilled(false);
+        btnVerContra.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/ojito_tachado.png"))); // NOI18N
+        btnVerContra.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVerContraActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnVerContra, new org.netbeans.lib.awtextra.AbsoluteConstraints(840, 330, -1, -1));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -119,26 +154,56 @@ public class IniciarSesion extends javax.swing.JFrame {
         UIManager.put("OptionPane.noButtonText", "Cancelar");
         UIManager.put("OptionPane.okButtonText", "Aceptar");
         UIManager.put("OptionPane.cancelButtonText", "Cancelar");
+    
         String usuario = txtUsuario.getText();
         String contraseña = new String(txtContraseña.getPassword());
-        Usuario validado = validarLogin(usuario, contraseña);
-        if(validado != null ){
-            JOptionPane.showMessageDialog(this, "Bienvenido, " + validado.getNombreUsuario(), "Informacion", JOptionPane.INFORMATION_MESSAGE);
-            Principal vPrincipal = new Principal(excel,
-                validado,
-                listaproductos,
-                listausuarios,
-                listacategorias,
-                listaproveedores,
-                listahistorial
-            );
-            vPrincipal.setVisible(true);
-            this.dispose();
-        }
-        else{
+        final Usuario validado = validarLogin(usuario, contraseña); // Usar 'final' para usar en SwingWorker
+
+        if (validado != null) {
+        initLoadingDialog();
+        new SwingWorker<Void, Void>() {
+            @Override
+            protected Void doInBackground() throws Exception {
+                Thread.sleep(2000); 
+                Principal vPrincipal = new Principal(
+                    excel,
+                    validado,
+                    listaproductos,
+                    listausuarios,
+                    listacategorias,
+                    listaproveedores,
+                    listahistorial
+                );
+                vPrincipal.setVisible(true);
+                return null;
+                }
+                @Override
+                protected void done() {
+                    try {
+                        get();
+                        loadingDialog.dispose();
+                        JOptionPane.showMessageDialog(IniciarSesion.this, "Bienvenido, " + validado.getNombreUsuario(), "Información", JOptionPane.INFORMATION_MESSAGE);
+                        IniciarSesion.this.dispose();
+
+                    } catch (Exception e) {
+                        loadingDialog.dispose();
+                        JOptionPane.showMessageDialog(IniciarSesion.this, "Error durante la inicialización: " + e.getMessage(), "Error Crítico", JOptionPane.ERROR_MESSAGE);
+                    }
+                }
+            }.execute();       
+            loadingDialog.setVisible(true);
+        } else {
             JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos.", "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnIngresarActionPerformed
+
+    private void btnVerContraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerContraActionPerformed
+        if (btnVerContra.isSelected()) {
+            txtContraseña.setEchoChar((char) 0);
+        } else {
+            txtContraseña.setEchoChar('\u2022');
+        }
+    }//GEN-LAST:event_btnVerContraActionPerformed
 
     private Usuario validarLogin(String usur, String contra) {
         for (Usuario usuario : this.listausuarios) { 
@@ -157,6 +222,7 @@ public class IniciarSesion extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnIngresar;
+    private javax.swing.JToggleButton btnVerContra;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
