@@ -52,7 +52,7 @@ public class VentanaEntradas extends javax.swing.JFrame {
         btnGestionar = new javax.swing.JButton();
         btnRegistrar = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("Cantidad Recibida:");
 
